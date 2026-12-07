@@ -14,7 +14,7 @@
 | Rule | 所有对话 `alwaysApply` | [`rules/global.mdc`](rules/global.mdc) |
 | Skill | 按 `description` 匹配，需要时加载 | [`skills/<name>/SKILL.md`](skills/) |
 
-只有一份 alwaysApply 规则。Rule 与各 Skill **互不引用**：各自写全自己的内容，靠 `description` 被发现，正文里不写「去看某某 Skill / Rule」。
+只有一份 alwaysApply 规则。Skill 正文互不引用、不互相抄细则。全局 rule 只规定**何时加载**哪份 Skill，不把 Skill 内容再写一遍。
 
 全局立场：目标 / 根因优先，不以最小 diff 为默认目标。编码约定只约束「禁止顺手夹带」，不把最短 diff 当成目标。
 
@@ -33,18 +33,15 @@
 
 本机另外还有 `frontend-design`、`critique`，不属于本仓库，安装时不要覆盖。
 
-## 文件一览（彼此独立）
+## 全局 rule 规定的加载时机
 
-| 何时会被用到 | 文件 |
+| 场景 | 必须加载 |
 | --- | --- |
-| 所有对话 | `rules/global.mdc` |
-| 复杂 / 模糊 / 多方案 / 高风险 | `skills/expert-task/` |
-| 写或改 TS / Vue / React | `skills/coding-guide/` |
-| 核验结论、验收、重要判断 | `skills/evidence-review/` |
-| 清理死代码 / 补注释 | `skills/cleanup-code/` |
-| admin-web / uni-ui-lib | `skills/uni-review-web/` |
-| customer-mobile / uni-app | `skills/uni-review-mobile/` |
-| 代码评审 / Critical 判定 | `skills/code-review-common/` |
+| 写代码、改代码、实现功能 | `coding-guide` |
+| 需求分析、调研、方案论证 | `expert-task`、`evidence-review` |
+| 清理、优化、整理 | `cleanup-code`、`evidence-review` |
+
+`uni-review-web` / `uni-review-mobile` / `code-review-common` 仍靠各自 `description` 匹配，不在全局表里强制。
 
 ## 安装
 

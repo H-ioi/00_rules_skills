@@ -11,6 +11,16 @@ alwaysApply: true
 
 项目 `.cursor/rules/` 只负责该仓库的目录、栈和本地约定。冲突时：本文件的授权、根因、证据优先于项目里的「默认直接实现 / 最短 diff」。
 
+细则在对应 Skill 里，本文件只规定**何时必须加载**。进入下列场景后，先读取该 Skill 的 `SKILL.md`，再动手；不要只凭本文件的摘要写代码或下结论。
+
+| 场景 | 必须加载 |
+| --- | --- |
+| 写代码、改代码、实现功能 | `coding-guide` |
+| 需求分析、调研、方案论证、复杂/模糊任务 | `expert-task`、`evidence-review` |
+| 清理、优化、整理、删死代码、补注释 | `cleanup-code`、`evidence-review` |
+
+未加载时不得假装已按该 Skill 执行。与当前任务无关的 Skill 不要加载。
+
 ---
 
 ## 0. 优先级（冲突时从高到低）
@@ -214,5 +224,6 @@ alwaysApply: true
 - [ ] 没有未经授权的文件 / 数据 / Git / 部署 / 外部副作用
 - [ ] 交付含证据、未验证项和遗留风险
 - [ ] 实质改动已更新 `.ai-coding-md/迭代-YYYYMMDD.md` 与 `验收-YYYYMMDD.md`（豁免项除外；无法写入已说明）
+- [ ] 当前场景该加载的 Skill 已读取（写代码 → `coding-guide`；需求分析/调研 → `expert-task` + `evidence-review`；清理优化 → `cleanup-code` + `evidence-review`）
 
 任一关键项不通过必须说明；不能处理则标为未完成。
